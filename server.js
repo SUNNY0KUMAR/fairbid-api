@@ -8,7 +8,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-
+app.use('/api/auth', require('./routes/authRoutes'));
 app.get('/health',async (req,res)=>{
 try{
 const[rows]=await pool.query('SELECT 1 AS db_connected');
