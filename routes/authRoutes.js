@@ -38,7 +38,7 @@ router.post('/register', async (req, res) => {
 
 router.post('/login', async (req, res)=>{
     try{
-        const {email, password}=req.body;
+        const {email, password}=req.body
 
         if(!email || !password){
             return res.status(400).json({ error:'email and password are required'});
