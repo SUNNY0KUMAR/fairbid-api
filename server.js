@@ -26,7 +26,14 @@ const[rows]=await pool.query('SELECT 1 AS db_connected');
 	});
 	}
 });
-
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.trim() === '') {
+  console.error('FATAL: JWT_SECRET is missing in .env');
+  process.exit(1);
+}
+const secret = process.env.JWT_SECRET;
+if (!secret) {
+  return res.status(500).json({ error: 'Server auth configuration error' });
+}
 const PORT=process.env.PORT || 5000;
 app.listen(PORT,()=>{
 	console.log(`Server running on http://localhost:${PORT}`);
